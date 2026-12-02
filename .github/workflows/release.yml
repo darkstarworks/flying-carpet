@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Extract changelog section
+        run: |
+          awk '/^## \[/{n++} n==1' CHANGELOG.md > RELEASE_NOTES.md || echo "See CHANGELOG.md" > RELEASE_NOTES.md
+
+      - name: Create release
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "fabric/build/libs/flying-carpet-fabric-$VERSION.jar" \
+            "neoforge/build/libs/flying-carpet-neoforge-$VERSION.jar" \
+            --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # One Modrinth version per loader, the way the page already lists them.
+      # Add new Minecraft versions to MC_VERSIONS.
+      - name: Upload to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          PROJECT_ID: wL4lAfU7
+          MC_VERSIONS: 26.3
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          case "$VERSION" in
+            *alpha*) TYPE=alpha ;;
+            *beta*|*rc*) TYPE=beta ;;
+            *) TYPE=release ;;
+          esac
+          upload() {
+            python3 - "$1" "$2" "$3" > data.json <<'PY'
+          import json, os, sys
+          # Fabric API is required on Fabric (fabric.mod.json depends on it).
+          deps = [{"project_id": "P7dR8mSH", "dependency_type": "required"}] if sys.argv[3] == "fabric" else []
+          print(json.dumps({
+              "project_id": os.environ["PROJECT_ID"],
+              "version_number": sys.argv[1],
+              "name": sys.argv[2],
+              "version_type": os.environ["TYPE"],
+              "changelog": open("RELEASE_NOTES.md").read(),
+              "loaders": [sys.argv[3]],
+              "game_versions": os.environ["MC_VERSIONS"].split(),
+              "dependencies": deps,
+              "featured": True,
+              "status": "listed",
+              "file_parts": ["jar"],
+              "primary_file": "jar",
+          }))
+          PY
+            curl --fail-with-body -sS -X POST https://api.modrinth.com/v2/version \
+              -H "Authorization: $MODRINTH_TOKEN" \
+              -H "User-Agent: ESMP-FUN/flying-carpet release workflow" \
+              -F "data=<data.json;type=application/json" \
+              -F "jar=@$4;type=application/java-archive"
+          }
+          export TYPE
+          upload "$VERSION" "Flying Carpet $VERSION (Fabric)" fabric "fabric/build/libs/flying-carpet-fabric-$VERSION.jar"
+          upload "$VERSION" "Flying Carpet $VERSION (NeoForge)" neoforge "neoforge/build/libs/flying-carpet-neoforge-$VERSION.jar"
