@@ -1,6 +1,6 @@
 plugins {
     // Non-remapping Loom for the unobfuscated 26.x line.
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'com.modrinth.minotaur' version '2.10.0'
 }
 
