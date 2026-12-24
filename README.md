@@ -53,7 +53,7 @@ On a server, the server's settings apply. Server owners can also edit `config/fl
 
 ## Requirements
 
-* Minecraft 26.3
+* Minecraft 26.4.1
 * Fabric: Fabric API. Mod Menu is optional.
 * NeoForge: nothing else
 * JEI is optional. If it's installed, it shows the carpet recipes.

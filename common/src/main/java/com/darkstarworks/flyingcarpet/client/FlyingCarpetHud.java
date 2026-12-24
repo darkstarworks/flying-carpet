@@ -3,7 +3,6 @@ package com.darkstarworks.flyingcarpet.client;
 import com.darkstarworks.flyingcarpet.config.FlyingCarpetConfig;
 import com.darkstarworks.flyingcarpet.entity.FlyingCarpetEntity;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -16,7 +15,7 @@ public final class FlyingCarpetHud {
     private static final int PAD = 4;
     private static final int LINE_H = 10;
 
-    public static void extract(final GuiGraphicsExtractor graphics, final DeltaTracker delta) {
+    public static void extract(final GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !FlyingCarpetConfig.get().showHud
             || !(mc.player.getVehicle() instanceof FlyingCarpetEntity carpet)) {

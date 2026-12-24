@@ -8,7 +8,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -100,8 +99,8 @@ public class FlyingCarpetConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, this.width / 2, 12, WHITE);
         for (Label label : this.labels) {
             graphics.text(this.font, label.text(), label.rightX() - this.font.width(label.text()), label.y() + 6, WHITE);
@@ -206,7 +205,7 @@ public class FlyingCarpetConfigScreen extends Screen {
 
         @Override
         protected void applyValue() {
-            cfg.flightSpeedMultiplier = Mth.clamp(speed(), FlyingCarpetConfig.SPEED_MIN, FlyingCarpetConfig.SPEED_MAX);
+            cfg.flightSpeedMultiplier = Math.clamp(speed(), FlyingCarpetConfig.SPEED_MIN, FlyingCarpetConfig.SPEED_MAX);
         }
     }
 }

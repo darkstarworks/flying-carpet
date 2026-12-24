@@ -152,7 +152,7 @@ public class FlyingCarpetEntity extends Mob {
     @Override
     public void travel(final Vec3 input) {
         float speed = (float) this.flightSpeed() * 5.0F / 3.0F;
-        this.travelFlying(input, speed, speed, speed);
+        this.travelFlying(input, speed, speed);
     }
 
     @Override
@@ -200,7 +200,7 @@ public class FlyingCarpetEntity extends Mob {
     // ---- Housekeeping ------------------------------------------------------
 
     @Override
-    protected void checkFallDamage(final double ya, final boolean onGround, final net.minecraft.world.level.block.state.BlockState onState, final BlockPos pos) {
+    protected void checkFallDamage(final boolean onGround, final net.minecraft.world.level.block.state.BlockState onState, final BlockPos pos) {
     }
 
     @Override
@@ -290,7 +290,7 @@ public class FlyingCarpetEntity extends Mob {
         boolean creative = source.getEntity() instanceof Player player && player.isCreative();
         if (!creative && this.hits < FlyingCarpetConfig.get().hitsToBreak) {
             this.hurtTime = 10;
-            this.playSound(SoundEvents.WOOL_HIT, 1.0F, 1.0F);
+            SoundEvents.WOOL.hitSound().ifPresent(sound -> this.playSound(sound.value(), 1.0F, 1.0F));
             return true;
         }
 
@@ -301,7 +301,8 @@ public class FlyingCarpetEntity extends Mob {
                 case NOTHING -> { }
             }
         }
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        SoundEvents.WOOL.breakSound().ifPresent(sound ->
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), sound, SoundSource.NEUTRAL, 1.0F, 1.0F));
         this.discard();
         return true;
     }

@@ -21,13 +21,13 @@ config = "flyingcarpet.mixins.json"
 [[dependencies.flyingcarpet]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.26-beta,)"
+versionRange = "[26.4.1.5-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.flyingcarpet]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4.1,26.5)"
 ordering = "NONE"
 side = "BOTH"

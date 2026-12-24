@@ -43,7 +43,7 @@ jobs:
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           PROJECT_ID: wL4lAfU7
-          MC_VERSIONS: 26.3
+          MC_VERSIONS: 26.4.1
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           case "$VERSION" in

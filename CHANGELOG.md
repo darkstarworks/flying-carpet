@@ -1,3 +1,7 @@
+## [0.3.0] - 2026-12-24
+
+- **Minecraft 26.4.1.** Updated for Fabric and NeoForge. Stay on 0.2.2 if you still play on 26.3.
+
 ## [0.2.2] - 2026-11-06
 
 - **JEI support.** With JEI installed, look up a Flying Carpet to see how to craft it in all 16 colors. JEI is optional.

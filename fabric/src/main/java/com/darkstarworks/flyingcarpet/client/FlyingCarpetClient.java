@@ -1,6 +1,7 @@
 package com.darkstarworks.flyingcarpet.client;
 
 import com.darkstarworks.flyingcarpet.ModContent;
+import com.darkstarworks.flyingcarpet.entity.FlyingCarpetEntity;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -11,7 +12,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
 
 /** Renderer, HUD, the /flyingcarpet and /fc commands, and an unbound settings key. */
 public class FlyingCarpetClient implements ClientModInitializer {
@@ -20,7 +23,8 @@ public class FlyingCarpetClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ModContent.FLYING_CARPET, FlyingCarpetRenderer::new);
+        EntityRendererProvider<FlyingCarpetEntity> renderer = FlyingCarpetRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.FLYING_CARPET_KEY.identifier(), renderer);
 
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, ModContent.id("flight_info"), FlyingCarpetHud::extract);
 
